@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seller Dashboard</title>
+    <style>
+        .chat-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        .chat-header {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .chat-preview {
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Store</h1>
+    <a href="{{ url_for('add_product') }}"><button>Add Product</button></a>
+    <br><br>
+
+    <h2>My Products</h2>
+    <ul>
+        {% for product in products %}
+            <li>
+                <img src="{{ product.image_url or 'https://via.placeholder.com/150' }}" 
+                     alt="{{ product.name }}" width="150"><br>
+                <strong>{{ product.name }}</strong> <br>
+                {{ product.description }} <br>
+                Price: ${{ product.price }} <br>
+                Stock: {{ product.stock }} <br>
+                <a href="{{ url_for('edit_product', product_id=product.id) }}">Edit</a> |
+                <a href="{{ url_for('delete_product', product_id=product.id) }}">Delete</a>
+            </li>
+        {% else %}
+            <li>No products yet. Add one!</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Customer Chats</h2>
+    {% if chats %}
+        {% for chat in chats %}
+            <div class="chat-box">
+                <div class="chat-header">
+                    Conversation with <strong>{{ chat.buyer_name }}</strong> 
+                    (about <em>{{ chat.product_name }}</em>)
+                </div>
+                <div class="chat-preview">
+                    Last message: {{ chat.last_message }} <br>
+                    <small>{{ chat.last_time }}</small>
+                </div>
+                <br>
+                <a href="{{ url_for('chat', product_id=chat.product_id, other_user_id=chat.buyer_id) }}">
+                    <button>Open Chat</button>
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No customer chats yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('index') }}">Back to Homepage</a>
+</body>
+</html>

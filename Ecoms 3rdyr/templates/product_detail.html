@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+</head>
+<body>
+    <h2>{{ product.name }}</h2>
+    <img src="{{ product.image_url }}" width="200"><br>
+    <p>{{ product.description }}</p>
+    <p>Price: ${{ product.price }}</p>
+    <p>Stock: {{ product.stock }}</p>
+    <p>Seller: {{ product.username }}</p>
+
+    {% if 'user_id' in session %}
+        <!-- Instead of a simple form, link to the chat thread -->
+        <a href="{{ url_for('chat', product_id=product.id, other_user_id=product.user_id) }}">
+            <button type="button">Chat Seller</button>
+        </a>
+    {% else %}
+        <p><a href="{{ url_for('login') }}">Login</a> to chat with the seller.</p>
+    {% endif %}
+
+    <br><br>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+</body>
+</html>
